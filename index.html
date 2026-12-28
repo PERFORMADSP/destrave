@@ -107,6 +107,12 @@ footer a{display:inline-block;padding:8px 10px}
 .fixo{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--claro);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:5}
 .fixo.mostra{transform:none;visibility:visible}
 .fixo .botao{display:block;padding:16px}
+.fixo{padding-right:86px}
+/* icone do WhatsApp, sempre visivel */
+.zap{position:fixed;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--vinho);color:var(--claro);display:grid;place-items:center;box-shadow:0 0 0 2px var(--claro),0 6px 18px rgba(43,31,30,.28);z-index:6}
+.zap svg{width:30px;height:30px;fill:currentColor}
+.zap:hover{background:var(--vinho-fundo)}
+.zap:focus-visible{outline:3px solid var(--vinho);outline-offset:4px}
 
 @media (min-width:820px){
   section{padding-top:96px;padding-bottom:96px}
@@ -120,6 +126,8 @@ footer a{display:inline-block;padding:8px 10px}
   .videos{overflow:visible;padding:0;gap:32px}
   .videos figure{flex-basis:270px}
   .fixo{display:none}
+  .zap{right:28px;bottom:28px;width:64px;height:64px}
+  .zap svg{width:34px;height:34px}
   footer{padding-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixo,.botao{transition:none}}
@@ -208,13 +216,17 @@ footer a{display:inline-block;padding:8px 10px}
 
 <div class="fixo" id="fixo"><a class="botao" data-zap href="https://wa.me/5585996441698">Quero minha vaga</a></div>
 
+<a class="zap" id="zap" href="https://wa.me/5585996441698" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
 <script>
-// Para trocar o número ou a mensagem, mude só estas duas linhas.
+// Para trocar o número ou as mensagens, mude só estas três linhas.
 var NUMERO = '5585996441698';
 var MENSAGEM = 'Olá! Vim pela página do Destrave e quero minha vaga na 11ª edição, dia 23 de janeiro.';
+var MENSAGEM_ICONE = 'Olá! Vim pela página do Destrave e quero saber mais sobre a 11ª edição, dia 23 de janeiro.';
 document.querySelectorAll('[data-zap]').forEach(function (a) {
   a.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(MENSAGEM);
 });
+document.getElementById('zap').href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(MENSAGEM_ICONE);
 if ('IntersectionObserver' in window) {
   var visiveis = new Set();
   var obs = new IntersectionObserver(function (es) {
