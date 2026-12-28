@@ -69,6 +69,7 @@ section{padding:64px var(--lado)}
 
 /* quem conduz */
 .conduz{background:var(--vinho);color:#F7F2EA}
+.conduz .rotulo{font-size:1rem;color:var(--apoio);margin-bottom:6px}
 .conduz h2{margin-bottom:22px}
 .conduz .fala{font:500 clamp(1.6rem,2.7vw,2.1rem)/1.32 var(--titulo);max-width:27em}
 .conduz .fala+.fala{margin-top:18px}
@@ -158,14 +159,15 @@ footer a{display:inline-block;padding:8px 10px}
 </section>
 
 <section class="conduz">
-  <h2>Quem conduz</h2>
+  <p class="rotulo">Quem conduz</p>
+  <h2>Vânia Dias</h2>
   <p class="fala">Eu sei o que é viver no automático. Repetir padrões. Carregar pesos que não eram meus. Tentar ser forte o tempo inteiro.</p>
   <p class="fala">Aprendi cedo a sobreviver. Mais tarde, precisei aprender a viver com consciência. É por isso que o Destrave existe.</p>
-  <p class="sobre">Vânia Dias é mentora de mulheres, empresária, esposa e mãe de duas meninas.</p>
+  <p class="sobre">Mentora de mulheres, empresária, esposa e mãe de duas meninas.</p>
 </section>
 
 <section class="prova">
-  <h2>Elas chegaram travadas. <em>Saíram decidindo.</em></h2>
+  <h2>Elas chegaram travadas. <em>Saíram decididas.</em></h2>
   <div class="videos" tabindex="0" role="group" aria-label="Depoimentos em vídeo">
     <figure>
       <div class="moldura"><iframe loading="lazy" title="Depoimento de Bárbara Glarissy" src="https://drive.google.com/file/d/1_o4_a9G8QbwgUPmad_Az-VHo_hGMxyOu/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
@@ -183,7 +185,7 @@ footer a{display:inline-block;padding:8px 10px}
   <details><summary>É uma terapia?</summary><p>Não. É um dia de desenvolvimento pessoal, com método e prática. Não substitui acompanhamento psicológico.</p></details>
   <details><summary>Vou ter que contar a minha vida para todo mundo?</summary><p>Não. Você participa até onde se sentir bem, e ninguém precisa contar nada.</p></details>
   <details><summary>Preciso ter feito algo parecido antes?</summary><p>Não. Basta estar disposta a olhar para si com verdade.</p></details>
-  <details><summary>Como garanto a minha vaga?</summary><p>Toque no botão e fale com a Vânia pelo WhatsApp. Cada participante é confirmada pessoalmente.</p></details>
+  <details><summary>Como garanto a minha vaga?</summary><p>Toque no botão e chame no WhatsApp. A sua vaga é confirmada por lá.</p></details>
 </section>
 
 <section class="vaga" id="vaga">
@@ -194,7 +196,7 @@ footer a{display:inline-block;padding:8px 10px}
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+C%C3%B4nego+Braveza%2C+928%2C+Cidade+dos+Funcion%C3%A1rios%2C+Fortaleza" target="_blank" rel="noopener">Ver no mapa</a>
   </address>
   <a class="botao" data-zap href="https://wa.me/5585996441698">Quero minha vaga</a>
-  <p class="nota">Vagas limitadas. Você fala direto com a Vânia no WhatsApp.</p>
+  <p class="nota">Vagas limitadas. Contato direto pelo WhatsApp.</p>
 </section>
 </main>
 
@@ -209,7 +211,7 @@ footer a{display:inline-block;padding:8px 10px}
 <script>
 // Para trocar o número ou a mensagem, mude só estas duas linhas.
 var NUMERO = '5585996441698';
-var MENSAGEM = 'Oi, Vânia! Vim pela página do Destrave e quero minha vaga na 11ª edição, dia 23 de janeiro.';
+var MENSAGEM = 'Olá! Vim pela página do Destrave e quero minha vaga na 11ª edição, dia 23 de janeiro.';
 document.querySelectorAll('[data-zap]').forEach(function (a) {
   a.href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(MENSAGEM);
 });
